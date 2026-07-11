@@ -1,0 +1,35 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Harness gates
+        run: python3 scripts/gates/run_gates.py
+
+      # FILL IN your toolchain below. The contract (AGENTS.md rule 1): every
+      # rule that matters has a step here. If you advertise a coverage floor,
+      # a type-check, or a lint rule to agents, it runs in this file — rules
+      # that only run locally get gamed.
+      #
+      # - name: Lint + types
+      #   run: |
+      #     ruff check src tests scripts
+      #     mypy --strict src
+      # - name: Tests
+      #   run: pytest -q
+      # - name: Coverage floor (ratchet up only — never down in a feature PR)
+      #   run: pytest -q --cov=src --cov-fail-under=70

@@ -1,0 +1,49 @@
+# Harness configuration — read by scripts/gates/run_gates.py.
+#
+# Stage ratchet:
+#   prototype  — structural gates WARN, only the data gate fails. Optimize speed.
+#   expansion  — size/layer/ledger gates FAIL. First contributor or first real
+#                user is the trigger to move here.
+#   production — everything fails, including expired plans and merged-branch
+#                cruft in strict mode. Move here before you depend on the code.
+#
+# Changing `stage` is a human decision made in its own commit. Agents: never
+# touch this file in a feature change.
+
+[project]
+stage = "prototype"
+
+[gates.size]
+# Hard ceiling for a single source file. Deliberately generous: the goal is to
+# catch god-objects, not force mechanical splits. Files needing more take a
+# dated exception in scripts/gates/exceptions.json.
+hard_limit = 600
+# Tests get their own ceiling instead of an exemption — exempt categories are
+# where monsters grow.
+test_hard_limit = 1200
+# Files within this many lines of the ceiling are flagged as "pinned" (a
+# Goodhart signal: split-to-duck-the-gate). Warn only.
+warn_within = 50
+include = ["src", "app", "tests", "test"]
+extensions = [".py", ".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".css", ".rs", ".go", ".swift"]
+
+[gates.plans]
+dir = "docs/plans"
+
+[gates.data]
+# Patterns (regex, matched against tracked paths) that must never be tracked.
+# This gate fails at EVERY stage.
+forbidden_tracked = [
+  '(^|/)\.env(\..*)?$',
+  'credentials.*\.(json|yaml|yml)$',
+  'token.*\.pickle$',
+  '\.(pem|p12|key)$',
+  '(^|/)(data|receipts|imports|exports_live)/',
+]
+
+# Dependency-direction rules, machine-checked. Add one block per rule and
+# mirror it in one line under "Architecture ownership" in AGENTS.md.
+# [[gates.layers]]
+# path_prefix = "src/domain/"
+# forbidden_pattern = 'from src\.api|import .*src/api'
+# reason = "domain must not import api"

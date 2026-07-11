@@ -1,0 +1,25 @@
+# Live data and secrets — the data gate also fails CI if any of these get tracked.
+.env
+.env.*
+*.pem
+*.p12
+*credentials*.json
+*token*.pickle
+data/
+receipts/
+imports/
+
+# Agent/session scratch — ONE blessed scratch dir, never committed.
+scratch/
+
+# Build and diagnostics output
+dist/
+build/
+.tmp/
+.perf/
+.diag/
+coverage/
+node_modules/
+__pycache__/
+*.pyc
+.venv/

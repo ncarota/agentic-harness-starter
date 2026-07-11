@@ -1,0 +1,12 @@
+{
+  "_readme": "Size-gate exception ledger. Every entry needs path, max_lines, expires_on (ISO date), rationale, split_target, approved_by. Only a human adds or extends entries, in a dedicated commit — never as part of a feature change. Expired entries fail the gate from the expansion stage onward.",
+  "_example": {
+    "path": "src/api/hub_transfer.py",
+    "max_lines": 1350,
+    "expires_on": "2026-09-15",
+    "rationale": "accreted transfer state machine; splitting mid-release is riskier than the debt",
+    "split_target": "src/api/hub_transfer/{session,chunks,verify}.py",
+    "approved_by": "nick"
+  },
+  "exceptions": []
+}
