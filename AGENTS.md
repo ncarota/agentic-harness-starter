@@ -60,6 +60,9 @@ concern and the allowed dependency direction. Example:>
 
 ## Change hygiene
 
+- Branch only from a fresh main: `git fetch origin && git merge --ff-only` (or
+  confirm `main` matches `origin/main`) before you cut a working branch. Work
+  branched off a stale local main lands broken or silently reverts remote work.
 - Branches: `<agent>/<topic>` (e.g. `codex/import-dedupe`, `claude/receipt-ocr`).
   Delete after merge — the branch gate warns on fully-merged leftovers.
 - Commits: imperative and scoped. No `WIP` / `checkpoint` commits on the main branch.
